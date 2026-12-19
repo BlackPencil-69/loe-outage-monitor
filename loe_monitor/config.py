@@ -29,7 +29,6 @@ class Config:
     site_url: str = DEFAULT_SITE_URL
     user_agent: str = DEFAULT_USER_AGENT
     state_retention_days: int = DEFAULT_STATE_RETENTION_DAYS
-    watermark_text: str = ""     # напис праворуч унизу PNG-графіка; порожній — кут чистий
     desktop_notifications: bool = True   # локальні сповіщення Windows про новий графік (меню трею)
 
     @property
@@ -43,7 +42,6 @@ CONFIG_TEMPLATE = {
     "ADMIN_ID": "PUT_YOUR_TELEGRAM_ID_HERE",
     "CHAT_ID": "",
     "CHECK_INTERVAL_SECONDS": DEFAULT_INTERVAL_SECONDS,
-    "WATERMARK_TEXT": "",
     "DESKTOP_NOTIFICATIONS": True,
     "CONFIG_VERSION": CONFIG_VERSION,
 }
@@ -160,8 +158,6 @@ def load_config(path: str = CONFIG_PATH) -> Config:
         state_retention_days=max(1, _to_int(_env("STATE_RETENTION_DAYS")
                                             or raw.get("STATE_RETENTION_DAYS"),
                                             DEFAULT_STATE_RETENTION_DAYS)),
-        watermark_text=(_env("WATERMARK_TEXT")
-                        or str(raw.get("WATERMARK_TEXT") or "").strip())[:80],
         desktop_notifications=_to_bool(_env("DESKTOP_NOTIFICATIONS")
                                        or raw.get("DESKTOP_NOTIFICATIONS"), True),
     )
