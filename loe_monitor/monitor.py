@@ -23,11 +23,9 @@ from .utils import kyiv_now, log
 
 class OutageMonitor:
     def __init__(self, api, notifier, state: StateStore, clock=kyiv_now,
-                 media_base: str = DEFAULT_API_BASE, watermark: str = "",
-                 history=None) -> None:
+                 media_base: str = DEFAULT_API_BASE, history=None) -> None:
         self.api, self.notifier, self.state, self.clock = api, notifier, state, clock
         self.media_base = media_base
-        self.watermark = watermark            # WATERMARK_TEXT: офіційна картинка вже має брендинг ЛОЕ — не малюється
         self.history = history                # HistoryStore (history.json) або None
         self._latest_lock = threading.Lock()
         self._latest: dict = {}           # дата → нормалізований запис останньої перевірки
@@ -334,4 +332,3 @@ class OutageMonitor:
             self.state.save()
         self.last_sent.append(sched_date)
         return "sent"
-
