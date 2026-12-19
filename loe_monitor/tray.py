@@ -108,8 +108,7 @@ class TrayApp:
         self.state = StateStore(STATE_PATH, cfg.state_retention_days)
         self.broadcaster = BroadcastNotifier(tg, api, self.registry)
         self.monitor = OutageMonitor(api, self.broadcaster, self.state,
-                                     media_base=cfg.media_base, history=self.history,
-                                     watermark=cfg.watermark_text)
+                                     media_base=cfg.media_base, history=self.history)
         self.reminders = ReminderWorker(self.registry, self.state, tg, self.stop_event)
         self.controller = BotController(tg, self.registry, cfg.interval, self.stop_event,
                                         check_now=self.on_check_now, api=api,
@@ -322,4 +321,3 @@ class TrayApp:
         self.wake_event.set()
         if self.worker is not None and self.worker.is_alive():
             self.worker.join(timeout=3)
-
