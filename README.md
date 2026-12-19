@@ -21,8 +21,10 @@
 ## Швидкий старт
 
 ```bash
-git clone <URL-репозиторію>
-cd <папка-репозиторію>
+git clone https://github.com/BlackPencil-69/loe-outage-monitor
+cd loe-outage-monitor
+python -m venv venv
+.\venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 python loe_outage_monitor.py
 ```
